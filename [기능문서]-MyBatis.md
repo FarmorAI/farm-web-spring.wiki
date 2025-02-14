@@ -60,8 +60,8 @@ public class MyService {
 > - SqlSessionFactoryBean은 MyBatis 설정 파일의 위치와 매퍼 파일의 위치도 설정할 수 있습니다. 이 설정들은 MyBatis가 SQL을 어떻게 처리할지 결정하는 중요한 정보를 제공
 > - SqlSessionFactoryBean을 설정하기 위해서는 먼저 데이터 소스와 마이바티스 설정 파일의 위치를 지정해야 합니다. 데이터 소스는 DB 연결 정보를 담고 있고, 마이바티스 설정 파일은 SQL 매핑 정보를 담고 있습니다. 이 두 가지 정보를 SqlSessionFactoryBean에 제공하면, 스프링은 이 정보를 이용해 SqlSessionFactory를 생성하게 됩니다.
 
+### 2.2. XML 기반 설정 예제
 ```xml
-<!-- XML 기반 설정 -->
 <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource">
     <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
     <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/mydb"/>
@@ -76,8 +76,8 @@ public class MyService {
 </bean>
 ```
 
+### 2.3. Java Config 기반 설정
 ```java
-// Java Config 기반 설정
 @Configuration
 public class MyBatisConfig {
 
@@ -106,3 +106,44 @@ public class MyBatisConfig {
 }
 ```
 
+<br>
+
+## 3. Spring DAO(Data Access Object) 작성
+> - DAO는 DB에 접근하는 로직을 담당하는 객체를 의미합니다. DAO는 DB의 CRUD 작업을 수행하는 메서드로 구성되어 있고, 인터페이스 기반 Spring DAO는 인터페이스와 이에 해당하는 SQL 매핑 파일을 통해 DAO를 구현합니다.  
+> (인터페이스 메소드와 SQL 매핑 파일의 SQL문은 이름이 일치해야 합니다.)
+> - MyBatis-Spring을 사용하면 DAO의 구현 클래스를 작성하지 않고도 MyBatis 매퍼를 스프링 DAO로 사용할 수 있습니다.
+
+### 3.1. MyBatis-Spring을 사용하여 인터페이스 기반 DAO를 구현하는 예제
+```xml
+<!-- 3.1.1. SQL 매핑 정보 파일 작성 -->
+<mapper namespace="com.example.dao.UserDao">
+    <select id="getUser" resultType="com.example.model.User">
+        SELECT * FROM Users WHERE id = #{id}
+    </select>
+    <!-- 여기에 나머지 CRUD 메서드와 SQL 쿼리를 매핑하는 코드를 추가 -->
+</mapper>
+```
+
+```java
+// 3.1.2. DAO 인터페이스 작성
+public interface UserDao {
+    User getUser(int id);
+    // 여기에 나머지 CRUD 메서드를 추가
+}
+```
+
+```xml
+<!-- 3.1.3. 스프링 설정 파일에 UserDao 인터페이스를 DAO 빈으로 등록 -->
+<bean id="userDao" class="org.mybatis.spring.mapper.MapperFactoryBean">
+    <property name="mapperInterface" value="com.example.dao.UserDao" />
+    <!-- 여기에 필요한 나머지 프로퍼티를 설정 -->
+</bean>
+```
+
+<br>
+
+## 4. Spring Transaction 관리 연동 방법
+> Spring Transaction 관리를 MyBatis와 연동하려면, PlatformTransactionManager Bean을 Spring 설정에 정의해야 합니다.
+
+### 4.1. PlatformTransactionManager Bean 설정
+> DataSourceTransactionManager는 JDBC Transaction을 처리하는 구현체 입니다. DataSourceTransactionManager는 DataSource를 생성자 인자로 받아서, 이를 통해 Transaction을 관리합니다.
