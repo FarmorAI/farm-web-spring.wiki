@@ -11,7 +11,39 @@
 
 <br>
 
-## 1.2. 시퀸스 다이어그램
+## 1.2. 왜 인증 토큰을 생성하나요?
+> 인증 토큰을 중간에 생성하는 것은 Spring Security의 디자인 패턴을 따른 것 입니다.<br>
+> <br>
+>
+> **1.2.1. 인증 방식의 추상화**<br>
+> - `UsernamePasswordAuthenticationToken`은 `Authentication` 인터페이스를 구현합니다. 이를 통해 email/password 외에도 다양한 인증 방식(OAuth, JWT)을 동일한 인터페이스로 처리할 수 있습니다. 즉 인증 토큰은 "어떤 방식으로 인증할 것인가"를 캡슐화한 것 입니다.<br>
+> <br>
+>
+> **1.2.2. 인증 상태 관리**<br>
+> - 인증 토큰은 2가지 상태를 가집니다.<br>
+> ```
+> // 인증 전 상태
+> new UsernamePasswordAuthenticationToken(email, password);
+> 
+> // 인증 후 상태
+> new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
+> ```
+> <br>
+>
+> **1.2.3. 책임 분리**<br>
+> - `SecurityAuthFilter`: POST 요청에서 인증 정보 추출<br>
+> - `AuthenticationMager`: 인증 프로세스 관리<br>
+> - `AuthenticationProvider`: 구체적인 인증 로직 수행<br>
+> - 토큰은 이들 사이의 표준화된 `데이터 전달 객체 역할`을 하게 됩니다.
+> <br>
+>
+> **1.2.4. 보안 강화**<br>
+> - 인증 정보가 토큰 객체로 캡슐화되어 있어 직접적인 password 노출을 방지합니다.
+> - 인증 프로세스 전체에서 일관된 형태로 인증 정보를 다룰 수 있습니다. 
+
+<br>
+
+## 1.3. 시퀸스 다이어그램
 ```mermaid
 sequenceDiagram
     participant C as Client
