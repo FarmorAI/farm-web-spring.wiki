@@ -157,18 +157,17 @@ sequenceDiagram
     participant MDS as MemberDetailsService
     participant JAS as JwtAuthStrategy
     participant JTP as JwtTokenProvider
-    participant SC as SecurityContextHolder
-    participant JF as JwtFilter
-    participant API as API Controller
 
     %% 로그인 프로세스
+    rect rgb(230,245,255)
+    Note right of Client: 로그인 프로세스
     Client->>+AF: 1. POST /login (email, password)
     AF->>AF: 2. 요청 본문에서 자격 증명 추출
     AF->>+AM: 3. authenticate(UsernamePasswordAuthenticationToken)
     AM->>+DP: 4. authenticate(Authentication)
     DP->>+MDS: 5. loadUserByUsername(email)
     MDS-->>-DP: 6. UserDetails 반환
-    DP->>DP: 7. 비밀번호 검증
+    DP->>DP: 7. 비밀번호 검증 (BCrypt)
     DP-->>-AM: 8. 인증된 Authentication 객체 반환
     AM-->>-AF: 9. 인증된 Authentication 객체 반환
     AF->>+JAS: 10. onAuthSuccess(req, resp, authentication)
@@ -177,26 +176,55 @@ sequenceDiagram
     JAS->>JAS: 13. "Authorization: Bearer {token}" 헤더 추가
     JAS-->>-AF: 14. 완료
     AF-->>-Client: 15. 200 OK + JWT 토큰 (Authorization 헤더)
-    
-    %% 인증된 요청 처리
-    Client->>+JF: 16. API 요청 + "Authorization: Bearer {token}" 헤더
-    JF->>JF: 17. 토큰 추출 및 검증
-    JF->>+JTP: 18. 토큰 검증 및 사용자 정보 추출
-    JTP-->>-JF: 19. email, role 반환
-    JF->>+SC: 20. SecurityContext에 Authentication 설정
-    SC-->>-JF: 21. 완료
-    JF->>+API: 22. 요청 전달 (필터 체인 계속)
-    API->>+SC: 23. 인증 정보 조회
-    SC-->>-API: 24. Authentication 객체 반환
-    API-->>-JF: 25. API 응답
-    JF-->>-Client: 26. API 응답 데이터
+    end
     
     %% 로그아웃 처리
-    Client->>+AF: 27. POST /logout + "Authorization: Bearer {token}" 헤더
-    AF->>+JAS: 28. logout(req, resp)
-    JAS-->>-AF: 29. 로그아웃 성공 응답
-    AF-->>-Client: 30. 200 OK {"success": true, "message": "Logout Success"}
-    Note over Client,AF: 클라이언트는 토큰을 삭제해야 함
+    rect rgb(255,240,230)
+    Note right of Client: 로그아웃 프로세스
+    Client->>+AF: 1. POST /logout + "Authorization: Bearer {token}" 헤더
+    AF->>+JAS: 2. logout(req, resp)
+    JAS->>JAS: 3. 로그아웃 응답 메시지 생성
+    JAS-->>-AF: 4. 로그아웃 성공 응답
+    AF-->>-Client: 5. 200 OK {"success": true, "message": "Logout Success"}
+    Note over Client: 6. 클라이언트는 로컬 저장소에서<br/>토큰을 삭제해야 함
+    end
+```
+```mermaid
+sequenceDiagram
+    participant Client as 클라이언트
+    participant JF as JwtFilter
+    participant JTP as JwtTokenProvider
+    participant SC as SecurityContextHolder
+    participant API as API Controller
+    participant RS as Resource Service
+
+    rect rgb(230,255,240)
+    Note right of Client: 인증된 API 요청 처리
+    Client->>+JF: 1. API 요청 + "Authorization: Bearer {token}" 헤더
+    JF->>JF: 2. "Authorization" 헤더에서 토큰 추출
+    JF->>+JTP: 3. 토큰 유효성 검증 (isJwtExpired)
+    JTP-->>-JF: 4. 검증 결과
+    
+    alt 유효한 토큰
+        JF->>+JTP: 5a. 토큰에서 사용자 정보 추출 (getEmail, getRole)
+        JTP-->>-JF: 6a. email, role 반환
+        JF->>JF: 7a. UserDetails 객체 생성
+        JF->>+SC: 8a. SecurityContext에 Authentication 설정
+        SC-->>-JF: 9a. 완료
+        JF->>+API: 10a. 요청 전달 (필터 체인 계속)
+        API->>+SC: 11a. 현재 인증된 사용자 조회
+        SC-->>-API: 12a. Authentication 객체 반환
+        API->>+RS: 13a. 비즈니스 로직 실행
+        RS-->>-API: 14a. 처리 결과 반환
+        API-->>-JF: 15a. API 응답
+        JF-->>-Client: 16a. 200 OK + 응답 데이터
+    else 유효하지 않은 토큰
+        JF->>JF: 5b. 인증 시도 없이 필터 체인 계속
+        JF->>+API: 6b. 요청 전달
+        API->>API: 7b. 권한 검사 실패
+        API-->>-JF: 8b. 403 Forbidden 응답
+        JF-->>-Client: 9b. 403 Forbidden
+    end
 ```
 
 <br>
