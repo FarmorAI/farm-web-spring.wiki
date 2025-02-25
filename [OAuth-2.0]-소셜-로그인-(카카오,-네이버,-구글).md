@@ -33,7 +33,7 @@
 
 📝 시퀀스 다이어그램 주요 흐름
 1.	사용자(User) 가 프론트엔드에서 카카오 로그인 버튼을 클릭함
-2.	React(Front-end) 가 카카오 로그인 URL (https://kauth.kakao.com/oauth/authorize)로 리디렉트
+2.	React(Front-end) 가 카카오 로그인 URL (https://kauth.kakao.com/oauth/authorize) 로 리디렉트
 3.	카카오(Kakao OAuth Server) 가 인가 코드 (Authorization Code)를 반환
 4.	React 가 받은 인가 코드를 백엔드(Spring 서버)로 전송
 5.	Spring 백엔드(MemberService) 가 인가 코드를 이용해 카카오 서버에 Access Token 요청
