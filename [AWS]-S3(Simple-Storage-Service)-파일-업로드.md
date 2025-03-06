@@ -167,7 +167,33 @@ const handleSubmit = async (e) => {
 };
 ```
 
-### 5. 추가 고려사항
+### 5. 시퀀스 다이어그램
+
+MultipartFile 업로드 방식
+
+![image](https://github.com/user-attachments/assets/35b00c9e-2dfd-4bc9-801f-57eb843b4f32)
+
+MultipartFile 업로드는 Spring Boot에서는 MultipartFile 인터페이스를 이용하여 클라이언트가 업로드한 파일을 처리할 수 있습니다.
+이 방식은 파일을 서버에서 직접 저장하거나, AWS S3 같은 외부 스토리지에 업로드할 때 사용됩니다.
+
+1.	React (프론트엔드)
+•	사용자가 파일을 선택하고 첨부 파일을 FormData로 변환하여 Spring Boot 서버로 전송.
+
+2.	Spring Boot (백엔드)
+•	React에서 받은 파일 데이터를 MultipartFile 객체로 변환.
+•	MultipartFile을 사용하여 AWS S3에 스트림 데이터로 업로드.
+
+3.	AWS S3 (저장소)
+•	Spring Boot에서 받은 스트림 데이터를 S3 버킷에 저장.
+•	업로드 완료 후 S3 파일 URL을 반환.
+
+4.	응답 처리
+•	S3에서 반환된 파일 URL을 React에 응답.
+•	React는 해당 URL을 데이터베이스에 저장하거나 미리보기 이미지로 표시.
+
+
+
+### 6. 추가 고려사항
 
 - 파일 업로드 시 S3 접근 권한 설정 (IAM 정책)
 - 업로드된 파일의 라이프사이클 관리 (버전 관리 및 자동 삭제 설정)
