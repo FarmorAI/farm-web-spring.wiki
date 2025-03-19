@@ -95,6 +95,8 @@
 | 버그 정보 조회 | /api/info/bug | GET | 버그 정보 조회 | 없음 | List<Map<String, String>> |
 
 ## 13. SocialController
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
 | 소셜 로그인 카카오 | /api/member/social/kakao | POST | 소셜 로그인 카카오 | - | Map<String, Object> |
 | 소셜 로그인 구글 | /api/member/social/google | POST | 소셜 로그인 구글 | - | Map<String, Object> |
 | 소셜 로그인 네이버 | /api/member/social/naver | POST | 소셜 로그인 네이버 | - | Map<String, Object> |
