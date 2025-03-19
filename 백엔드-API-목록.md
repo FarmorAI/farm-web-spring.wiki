@@ -3,7 +3,7 @@
 |--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
 | 회원 전체 조회 | /api/member/admin | GET | 전체 회원 조회 (관리자 전용) | 없음 | List<MemberDto> |
 | 회원 등록 | /api/member/join | POST | 회원 등록 | MemberDto | String |
-| 닉네임 중복 검사 | /api/member/join/nickname/{nickname} | GET | 닉네임 중복 검사 | 없음 | Boolean |
+| 닉네임 중복 검사 | /api/member/join/nickname<br>/{nickname} | GET | 닉네임 중복 검사 | 없음 | Boolean |
 | 이메일 중복 검사 | /api/member/join/email/{email} | GET | 이메일 중복 검사 | 없음 | Boolean |
 | 토큰으로 회원 조회 | /api/member/auth | GET | 토큰으로 회원 조회 | 없음 | MemberDto |
 | ID로 회원 조회 | /api/member/auth/{memberId} | GET | ID로 회원 조회 | 없음 | MemberDto |
@@ -11,7 +11,7 @@
 | 회원 삭제 | /api/member/auth/{memberId} | DELETE | 회원 삭제 | 없음 | Void |
 | 사용자 정보 반환 | /api/member/user | GET | JWT 토큰을 이용해서 사용자 정보 반환 | 없음 | MemberDto |
 | 프로필 이미지 업로드| /api/member/auth/upload-profile | PUT | 회원 프로필 이미지 업로드 | MultipartFile | Map<String, String> |
-| 이메일 찾기 | /api/member/auth/find-email | POST | 아이디 찾기 | MemberDto | ResponseApi<Map<String,String>> |
+| 이메일 찾기 | /api/member/auth/find-email | POST | 아이디 찾기 | MemberDto | ResponseApi<br><Map<String,String>> |
 | 소셜 로그인 카카오 | /api/member/social/kakao | POST | 소셜 로그인 카카오 | - | Map<String, Object> |
 | 소셜 로그인 구글 | /api/member/social/google | POST | 소셜 로그인 구글 | - | Map<String, Object> |
 | 소셜 로그인 네이버 | /api/member/social/naver | POST | 소셜 로그인 네이버 | - | Map<String, Object> |
