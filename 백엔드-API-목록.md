@@ -12,9 +12,9 @@
 | 사용자 정보 반환 | /api/member/user | GET | JWT 토큰을 이용해서 사용자 정보 반환 | 없음 | MemberDto |
 | 프로필 이미지 업로드| /api/member/auth/upload-profile | PUT | 회원 프로필 이미지 업로드 | MultipartFile | Map<String, String> |
 | 이메일 찾기 | /api/member/auth/find-email | POST | 아이디 찾기 | MemberDto | ResponseApi<Map<String,String>> |
-| 소셜 로그인 카카오 | /api/member/social/kakao | POST | 소셜 로그인 카카오 | Authorization 헤더 | Map<String, Object> |
-| 소셜 로그인 구글 | /api/member/social/google | POST | 소셜 로그인 구글 | Authorization 헤더 | Map<String, Object> |
-| 소셜 로그인 네이버 | /api/member/social/naver | POST | 소셜 로그인 네이버 | Authorization 헤더 | Map<String, Object> |
+| 소셜 로그인 카카오 | /api/member/social/kakao | POST | 소셜 로그인 카카오 | - | Map<String, Object> |
+| 소셜 로그인 구글 | /api/member/social/google | POST | 소셜 로그인 구글 | - | Map<String, Object> |
+| 소셜 로그인 네이버 | /api/member/social/naver | POST | 소셜 로그인 네이버 | - | Map<String, Object> |
 | 네이버 토큰 발급 | /api/member/social/naver/token | GET | 네이버 토큰 발급 | code 파라미터 | Map<String, Object> |
 
 ## 2. 공지사항 관련 API
