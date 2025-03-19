@@ -1,0 +1,66 @@
+## 1. 회원 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 회원 전체 조회 | /api/member/admin | GET | 전체 회원 조회 (관리자 전용) | 없음 | List<MemberDto> |
+| 회원 등록 | /api/member/join | POST | 회원 등록 | MemberDto | String |
+| 닉네임 중복 검사 | /api/member/join/nickname/{nickname} | GET | 닉네임 중복 검사 | 없음 | Boolean |
+| 이메일 중복 검사 | /api/member/join/email/{email} | GET | 이메일 중복 검사 | 없음 | Boolean |
+| 토큰으로 회원 조회 | /api/member/auth | GET | 토큰으로 회원 조회 | 없음 | MemberDto |
+| ID로 회원 조회 | /api/member/auth/{memberId} | GET | ID로 회원 조회 | 없음 | MemberDto |
+| 회원 수정 | /api/member/auth/{memberId} | PUT | 회원 수정 | Map<String, String> | String |
+| 회원 삭제 | /api/member/auth/{memberId} | DELETE | 회원 삭제 | 없음 | Void |
+| 사용자 정보 반환 | /api/member/user | GET | JWT 토큰을 이용해서 사용자 정보 반환 | 없음 | MemberDto |
+| 프로필 이미지 업로드| /api/member/auth/upload-profile | PUT | 회원 프로필 이미지 업로드 | MultipartFile | Map<String, String> |
+| 이메일 찾기 | /api/member/auth/find-email | POST | 아이디 찾기 | MemberDto | ResponseApi<Map<String,String>> |
+| 소셜 로그인 카카오 | /api/member/social/kakao | POST | 소셜 로그인 카카오 | Authorization 헤더 | Map<String, Object> |
+| 소셜 로그인 구글 | /api/member/social/google | POST | 소셜 로그인 구글 | Authorization 헤더 | Map<String, Object> |
+| 소셜 로그인 네이버 | /api/member/social/naver | POST | 소셜 로그인 네이버 | Authorization 헤더 | Map<String, Object> |
+| 네이버 토큰 발급 | /api/member/social/naver/token | GET | 네이버 토큰 발급 | code 파라미터 | Map<String, Object> |
+
+## 2. 공지사항 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 공지사항 목록 조회 | /api/notice/list | GET | 공지사항 목록 조회 | PageRequestDto | PageResponseDto<NoticeDto> |
+| 공지사항 상세 조회 | /api/notice/{noticeId} | GET | 공지사항 상세 조회 | 없음 | NoticeDto |
+| 공지사항 등록 | /api/notice | POST | 공지사항 등록 | NoticeDto | String |
+| 공지사항 수정 | /api/notice/{noticeId} | PUT | 공지사항 수정 | NoticeDto | Map<String, String> |
+| 공지사항 삭제 | /api/notice/{noticeId} | DELETE | 공지사항 삭제 | 없음 | String |
+
+## 3. 주문 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 주문 생성 | /api/order | POST | 주문 생성 | OrderRequestDto | ResponseApi<OrderResponseDto> |
+| 주문 조회 | /api/order/{orderNumber} | GET | 주문 조회 | 없음 | ResponseApi<List<OrderItemDto>> |
+| 회원 주문 조회 | /api/order/member/{memberId}| GET | 회원 주문 조회 | 없음 | ResponseApi<List<OrderResponseDto>> |
+
+#3 4. 장바구니 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 장바구니 추가 | /api/cart | POST | 장바구니에 상품 추가 | productId, quantity | ResponseApi<String> |
+| 장바구니 목록 조회 | /api/cart | GET | 장바구니 목록 조회 | 없음 | ResponseApi<List<CartItemDto>> |
+| 장바구니 상품 삭제 | /api/cart | DELETE | 장바구니 상품 삭제 | productId | ResponseApi<String> |
+
+## 5. 댓글 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 댓글 목록 조회 | /api/board/comments/{boardId} | GET | 댓글 목록 조회 | 없음 | List<CommentDto> |
+| 댓글 추가 | /api/board/comments | POST | 댓글 추가 | CommentDto | Map<String, String> |
+| 댓글 삭제 | /api/board/comments/{commentId} | DELETE | 댓글 삭제 | 없음 | Map<String, String> |
+| 댓글 수정 | /api/board/comments/{commentId} | PUT | 댓글 수정 | CommentDto | Map<String, String> |
+
+## 6. 파일 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 파일 업로드 | /api/upload | POST | 파일 업로드 및 처리 | List<MultipartFile> | Map<String, Object> |
+
+## 7. AI 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| AI 결과 목록 조회 | /api/ai | GET | AI 결과 목록 조회 | 없음 | List<AiResultDto> |
+| AI 결과 상세 조회 | /api/ai/{aiResultId} | GET | AI 결과 상세 조회 | 없음 | AiResultDto |
+| AI 결과 삭제 | /api/ai/{aiResultId} | DELETE | AI 결과 삭제 | 없음 | String |
+
+## 8. 날씨 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 날씨 정보 조회 | /api/weather | GET | 날씨 정보 조회 | lat, lon, baseDate, baseTime | Map<String, Map<String, Object>> |
