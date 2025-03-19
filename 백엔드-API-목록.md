@@ -40,6 +40,15 @@
 | 장바구니 목록 조회 | /api/cart | GET | 장바구니 목록 조회 | 없음 | ResponseApi<List<CartItemDto>> |
 | 장바구니 상품 삭제 | /api/cart | DELETE | 장바구니 상품 삭제 | productId | ResponseApi<String> |
 
+## 5. 게시판 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 게시판 목록 조회 | /api/board/list | GET | 게시판 목록 조회 | PageRequestDto | PageResponseDto<BoardDto> |
+| 게시판 상세 조회 | /api/board/{boardId} | GET | 게시판 상세 조회 | 없음 | BoardDto |
+| 게시판 등록 | /api/board | POST | 게시판 등록 | BoardDto | String |
+| 게시판 수정 | /api/board/{boardId} | PUT | 게시판 수정 | BoardDto | Map<String, String> |
+| 게시판 삭제 | /api/board/{boardId} | DELETE | 게시판 삭제 | 없음 | Map<String, String> |
+
 ## 5. 댓글 관련 API
 | API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
 |--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
@@ -47,6 +56,15 @@
 | 댓글 추가 | /api/board/comments | POST | 댓글 추가 | CommentDto | Map<String, String> |
 | 댓글 삭제 | /api/board/comments/{commentId} | DELETE | 댓글 삭제 | 없음 | Map<String, String> |
 | 댓글 수정 | /api/board/comments/{commentId} | PUT | 댓글 수정 | CommentDto | Map<String, String> |
+
+## 6. 문의 관련 API
+| API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
+|--------------------|-------------------------------|---------|----------------------------------------|-------------------|-------------------|
+| 문의 목록 조회 | /api/inquiry/list | GET | 문의 목록 조회 | PageRequestDto | PageResponseDto<InquiryDto> |
+| 문의 상세 조회 | /api/inquiry/{inquiryId} | GET | 문의 상세 조회 | 없음 | InquiryDto |
+| 문의 등록 | /api/inquiry | POST | 문의 등록 | InquiryDto | String |
+| 문의 수정 | /api/inquiry | PUT | 문의 수정 | InquiryDto | String |
+| 문의 삭제 | /api/inquiry/{inquiryId} | DELETE | 문의 삭제 | 없음 | String |
 
 ## 6. 파일 관련 API
 | API | 경로 | 메서드 | 설명 | 요청 형식 | 응답 형식 |
